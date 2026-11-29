@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludo Battle Arena - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:20px;
+}
+.login{
+ max-width:380px;
+ margin:100px auto;
+ background:#1e293b;
+ padding:28px;
+ border-radius:15px;
+}
+h1,h2{text-align:center}
+input{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:0;
+ border-radius:7px;
+}
+button{
+ width:100%;
+ padding:13px;
+ background:#16a34a;
+ color:white;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:10px;
+}
+#dashboard{display:none}
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.header button{width:auto;background:#dc2626}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+ margin-top:25px;
+}
+.card{
+ background:#1e293b;
+ padding:22px;
+ border-radius:12px;
+ text-align:center;
+}
+.number{
+ font-size:32px;
+ color:#4ade80;
+ font-weight:bold;
+}
+.panel{
+ background:#1e293b;
+ padding:20px;
+ border-radius:12px;
+ margin-top:20px;
+}
+#error{color:#f87171;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="login" id="login">
+<h1>🔐 Admin Login</h1>
+<p style="text-align:center">Ludo Battle Arena</p>
+
+<form id="loginForm">
+<input id="username" placeholder="Admin Username"
+required>
+<input id="password" type="password"
+placeholder="Admin Password" required>
+<button type="submit">Login</button>
+</form>
+<p id="error"></p>
+</div>
+
+<div id="dashboard">
+
+<div class="header">
+<h2>🎮 Admin Dashboard</h2>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Players</h3>
+<div class="number" id="players">0</div>
+</div>
+
+<div class="card">
+<h3>Active Matches</h3>
+<div class="number">0</div>
+</div>
+
+<div class="card">
+<h3>Tournaments</h3>
+<div class="number">0</div>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>👥 Player Management</h2>
+<p>Registered Players: <b id="playerCount">0</b></p>
+<div id="playerList">No players registered.</div>
+</div>
+
+<div class="panel">
+<h2>🏆 Tournament Overview</h2>
+<p>Manageclassick ludo website p>
+<p>Status: Dashboard Ready</p>
+</div>
+
+</div>
+</div>
+
+<script>
+// 
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "Ludomoney@2026";
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+
+function showDashboard(){
+ login.style.display="none";
+ dashboard.style.display="block";
+ loadPlayers();
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const u=document.getElementById("username").value;
+ const p=document.getElementById("password").value;
+
+ if(u===ADMIN_USER && p===ADMIN_PASS){
+ sessionStorage.setItem("demoAdmin","yes");
+ document.getElementById("error").textContent="";
+ showDashboard();
+ }else{
+ document.getElementById("error").textContent=
+ "Incorrect username or password!";
+ }
+});
+
+function loadPlayers(){
+ let players=[];
+ try{
+ players=JSON.parse(localStorage.getItem("ludoPlayers")||"[]");
+ if(!Array.isArray(players)) players=[];
+ }catch(e){players=[]}
+
+ document.getElementById("players").textContent=players.length;
+ document.getElementById("playerCount").textContent=players.length;
+
+ const list=document.getElementById("playerList");
+
+ if(players.length===0){
+ list.textContent="No players registered.";
+ }else{
+ list.innerHTML="";
+ players.forEach(function(name){
+ const p=document.createElement("p");
+ p.textContent="👤 "+String(name);
+ list.appendChild(p);
+ });
+ }
+}
+
+function logout(){
+ sessionStorage.removeItem("demoAdmin");
+ dashboard.style.display="none";
+ login.style.display="block";
+}
+
+if(sessionStorage.getItem("demoAdmin")==="yes"){
+ showDashboard();
+}
+</script>
+
+</body>
+</html>
